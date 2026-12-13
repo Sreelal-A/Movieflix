@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+<body>
+    {% include 'accounts/navbar.html' %}
+    <main class="page-content">
+            <h1>Welcome , {{user.username}}</h1>
+            <form method="get">
+                {% csrf_token %}
+                <input type="text" name="q" value="{{query}}" placeholder="Search...">
+                <button type="submit">Search</button>
+            </form>
+            <div>
+                <table border="1">
+                    <tr>
+                        <th>SNo</th>
+                        <th>Movie Name</th>
+                        <th>Poster</th>
+                        <th>Description</th>
+                        <th>Releace Date</th>
+                        <th>Actors</th>
+                        <th>Rating</th>
+                        <th>Category</th>
+                        <th>Trailer Link</th>
+                        <th></th>
+                    </tr>
+                    {% for movie in movies %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ movie.Name }}</td>
+                        <td>
+                            {% if movie.Poster %}
+                                <img src="{{ movie.Poster.url }}" alt="Poster for {{ movie.Name }}">
+                            {% else %}
+                                <span>No poster available</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ movie.Description }}</td>
+                        <td>{{ movie.Release_date }}</td>
+                        <td>{{ movie.Actors }}</td>
+                        <td>{{ movie.Rating }}</td>
+                        <td>{{ movie.Category }}</td>
+                        <td><a href="{{ movie.Trailer_link}}">Watch Trailer</a> </td>
+                        <td>
+                            <button type="submit"><a href="{% url 'fetch_review' movie.id %} ">Review</a></button>
+                            {% if movie.added_by == request.user %}
+                            <button type="submit"><a href="{% url 'edit_movie' movie.id %}">Edit</a></button>
+                            <button type="submit"><a href="{% url 'delete_movie' movie.id %}">Delete</a></button>
+                            {% endif %}
+                        </td>
+                            {% empty %}
+                            <td colspan="10" >No movies added now</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            <button type="submit"><a href="{% url 'add_movie' %}">Add more Movies</a></button>
+    </main>
+</body>
+</html>

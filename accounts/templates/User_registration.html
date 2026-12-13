@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+<body class="auth-body auth-register-body">
+    <div class="auth-layout auth-layout--register">
+        <section class="auth-hero" aria-labelledby="auth-hero-title">
+            <div class="auth-hero-copy">
+                <p class="auth-brand">CineScope</p>
+                <h1 id="auth-hero-title">Find your next favorite movie.</h1>
+                <p>Discover films worth watching and share the ones you love.</p>
+            </div>
+            <p class="auth-hero-note">Your next great watch starts here.</p>
+        </section>
+        <main class="auth-panel auth-panel--register">
+            <div class="auth-card auth-card--register">
+                <h2>Create your account</h2>
+                <p class="auth-intro">Join CineScope and share your movie picks.</p>
+                <form method="post" class="auth-form auth-form--register">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit">Create account</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="{% url 'user_login' %}">Sign in</a></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
